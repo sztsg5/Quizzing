@@ -1,0 +1,94 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    min-height: 100vh;
+    min-height: 100dvh;
+    background: #D6D6CD;
+    color: #060F13;
+    font-family: 'Crimson Pro', serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    container-type: inline-size;
+  }
+
+  .word-card {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 1;
+    min-width: 0;
+    max-width: 100%;
+
+    padding: 6rem 8rem;
+    background: #EDEDE8;
+    border-radius: 12px;
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.315);
+    
+    font-size: 1.75rem;
+    font-weight: 500;
+  }
+
+  /* Phones: 725px is the widest card. Scale the whole card so it keeps the same shape. */
+  @media (max-width: 800px), (max-height: 460px) {
+    .word-card {
+      zoom: min(1, calc(100cqw / 725px), calc((100vh - 40px) / 360px));
+      zoom: min(1, calc(100cqw / 725px), calc((100dvh - 40px) / 360px));
+    }
+  }
+
+  .word-card::before,
+  .word-card::after {
+    content: "";
+    position: absolute;
+    border-radius: 15px;
+    padding: 3px;
+    background: conic-gradient(
+      from var(--border-angle),
+      rgba(0, 0, 0, 0.25) 0deg,
+      rgba(0, 0, 0, 0.25) 210deg,
+      #ffffff 265deg,
+      #ffffff 310deg,
+      #ffffff 342deg,
+      rgba(7, 7, 7, 0.25) 360deg
+    );
+    mask:
+      linear-gradient(#fff 0 0) content-box,
+      linear-gradient(#fff 0 0);
+    mask-composite: exclude;
+    animation: spin-border 30.2s linear infinite;
+    pointer-events: none;
+  }
+
+  .word-card::before {
+    inset: -10px;
+    padding: 10px;
+    border-radius: 22px;
+    filter: blur(12px);
+    opacity: 0.9;
+  }
+
+  .word-card::after {
+    inset: -3px;
+    z-index: 1;
+  }
+
+  @property --border-angle {
+    syntax: "<angle>";
+    inherits: false;
+    initial-value: 0deg;
+  }
+
+  @keyframes spin-border {
+    to {
+      --border-angle: 360deg;
+    }
+  }
+
